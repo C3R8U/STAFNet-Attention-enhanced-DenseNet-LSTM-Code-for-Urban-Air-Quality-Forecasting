@@ -1,0 +1,92 @@
+{
+  "project_name": "Attention-enhanced DenseNet-LSTM air quality forecasting",
+  "seed": 2026,
+  "data": {
+    "data_path": "data/shanghai_air_quality_sample.csv",
+    "timestamp_col": "timestamp",
+    "station_col": "station_id",
+    "target_col": "PM2.5",
+    "feature_cols": [
+      "PM2.5",
+      "PM10",
+      "SO2",
+      "CO",
+      "NO2",
+      "O3",
+      "temperature",
+      "humidity",
+      "wind_speed",
+      "pressure"
+    ],
+    "pollutant_targets": [
+      "PM2.5",
+      "PM10",
+      "SO2",
+      "CO",
+      "NO2",
+      "O3"
+    ],
+    "forecast_horizon": 1
+  },
+  "split": {
+    "train_ratio": 0.7,
+    "val_ratio": 0.1,
+    "test_ratio": 0.2
+  },
+  "training": {
+    "epochs": 12,
+    "patience": 5,
+    "dropout": 0.2,
+    "weight_decay": 0.0,
+    "num_workers": 0,
+    "device": "auto"
+  },
+  "grid_search": {
+    "enabled": true,
+    "max_trials": 12,
+    "search_space": {
+      "lstm_layers": [
+        1,
+        2,
+        3
+      ],
+      "hidden_neurons": [
+        64,
+        113,
+        128,
+        256
+      ],
+      "look_back": [
+        3,
+        5,
+        7,
+        10
+      ],
+      "batch_size": [
+        32,
+        64,
+        100,
+        128
+      ],
+      "learning_rate": [
+        0.0001,
+        0.001,
+        0.01
+      ],
+      "optimizer": [
+        "Adam",
+        "RMSprop",
+        "SGD"
+      ]
+    }
+  },
+  "model": {
+    "growth_rate": 16,
+    "dense_layers": 3,
+    "spatial_channels": 48,
+    "spatial_dim": 64,
+    "fusion_dim": 64,
+    "transformer_heads": 4
+  },
+  "output_dir": "outputs"
+}
